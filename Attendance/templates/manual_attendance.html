@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manual Attendance</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            position: relative;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #007bff;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 6px rgba(0,123,255,0.5);
+            transform: scale(1.02);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 16px;
+            color: green;
+            animation: fadeIn 1s ease-in-out;
+        }
+    </style>
+    <script>
+        function filterStudents() {
+            let className = document.getElementById("class_name").value;
+            let studentOptions = document.querySelectorAll(".student-option");
+
+            studentOptions.forEach(option => {
+                if (className === "" || option.dataset.class === className) {
+                    option.style.display = "block";
+                } else {
+                    option.style.display = "none";
+                    option.selected = false; // unselect hidden students
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>📘 Manual Attendance</h1>
+
+        <form method="POST">
+            <!-- Class Dropdown -->
+            <label for="class_name">Select Class:</label>
+            <select id="class_name" onchange="filterStudents()" required>
+                <option value="">-- Select Class --</option>
+                {% for class in classes %}
+                    <option value="{{ class }}">{{ class }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- Multi-select Student Dropdown -->
+            <label for="student_id">Select Students:</label>
+            <select name="student_ids" id="student_id" multiple size="10" required>
+                {% for student in students %}
+                    <option value="{{ student['student_id'] }}" 
+                            class="student-option" 
+                            data-class="{{ student['class_name'] }}" 
+                            style="display:none;">
+                        {{ student['roll_number'] }} - {{ student['name'] }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">✅ Mark Present</button>
+        </form>
+
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>

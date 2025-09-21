@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Attendance System</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: #fff;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #2575fc;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        ul li {
+            margin: 15px 0;
+        }
+
+        ul li a {
+            display: block;
+            text-decoration: none;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
+        }
+
+        ul li a:hover {
+            background: linear-gradient(90deg, #2575fc, #6a11cb);
+            transform: scale(1.05);
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.25);
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 22px;
+            }
+            ul li a {
+                font-size: 16px;
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Automated QR Attendance System</h1>
+        <ul>
+            <li><a href="/add_student">➕ Add Student</a></li>
+            <li><a href="/scan_attendance_page">📸 Scan Attendance</a></li>
+            <li><a href="/report">📊 Download Report</a></li>
+            <li><a href="/manage_students">🧑‍🎓 Manage Students</a></li>
+            <li><a href="/manual_attendance">📋 Manual Attendance</a></li>
+
+
+        </ul>
+        <footer>Made By Marwadi University Students❤️</footer>
+    </div>
+</body>
+</html>

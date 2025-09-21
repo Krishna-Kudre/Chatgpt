@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7fa; padding: 20px; }
+        h1 { color: #007bff; text-align: center; }
+        .assignment { background: white; padding: 15px; margin: 10px auto; max-width: 400px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .assignment button { background: #007bff; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; margin-top: 5px; }
+        .assignment button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Teacher Dashboard</h1>
+
+    {% for a in assignments %}
+    <div class="assignment">
+        <p><strong>Class:</strong> {{ a['class_name'] }}</p>
+        <p><strong>Subject:</strong> {{ a['subject_name'] }}</p>
+        <form action="{{ url_for('scan_attendance_page') }}" method="GET">
+            <input type="hidden" name="class_id" value="{{ a['class_id'] }}">
+            <input type="hidden" name="subject_id" value="{{ a['subject_id'] }}">
+            <button type="submit">Mark Attendance / Scan QR</button>
+        </form>
+    </div>
+    {% endfor %}
+</body>
+</html>

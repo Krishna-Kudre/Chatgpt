@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan Attendance</title>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        #reader {
+            margin: auto;
+            width: 350px;
+            max-width: 90%;
+            border-radius: 15px;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            animation: zoomIn 0.8s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        #message {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .success {
+            background: #4CAF50;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 128, 0, 0.3);
+            animation: pulse 1s infinite;
+        }
+
+        .error {
+            background: #f44336;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+    <h2>📷 Scan Attendance</h2>
+    <div id="reader"></div>
+    <p id="message"></p>
+
+    <script>
+        function onScanSuccess(decodedText, decodedResult) {
+            fetch("/scan_attendance", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({qr_data: decodedText})
+            })
+            .then(res => res.json())
+            .then(data => {
+                const msgElem = document.getElementById("message");
+                msgElem.innerText = data.message;
+
+                // Change color & animation based on message
+                if(data.message.startsWith("✅")) {
+                    msgElem.className = "success";
+                } else {
+                    msgElem.className = "error";
+                }
+            });
+        }
+
+        let html5QrcodeScanner = new Html5QrcodeScanner(
+            "reader", { fps: 10, qrbox: 250 }
+        );
+        html5QrcodeScanner.render(onScanSuccess);
+    </script>
+</body>
+</html>
